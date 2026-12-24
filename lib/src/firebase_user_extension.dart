@@ -48,9 +48,11 @@ extension FirebaseUserPlayGames on User {
   }
 
   /// Check if the user is linked with Games Services.
-  bool get isLinkedWithGamesServices => providerData.any((info) =>
-      info.providerId == PlayGamesAuthProvider.PROVIDER_ID ||
-      info.providerId == GameCenterAuthProvider.PROVIDER_ID);
+  bool get isLinkedWithGamesServices => providerData.any(
+    (info) =>
+        info.providerId == PlayGamesAuthProvider.PROVIDER_ID ||
+        info.providerId == GameCenterAuthProvider.PROVIDER_ID,
+  );
 
   /// Fetches the Games Services UID of the user.
   String? get gamesServicesId {
@@ -58,20 +60,24 @@ extension FirebaseUserPlayGames on User {
       if (!kIsWeb && Platform.isAndroid) {
         return providerData
             .firstWhere(
-                (info) => info.providerId == PlayGamesAuthProvider.PROVIDER_ID)
+              (info) => info.providerId == PlayGamesAuthProvider.PROVIDER_ID,
+            )
             .uid;
       }
       if (!kIsWeb && Platform.isIOS) {
         return providerData
             .firstWhere(
-                (info) => info.providerId == GameCenterAuthProvider.PROVIDER_ID)
+              (info) => info.providerId == GameCenterAuthProvider.PROVIDER_ID,
+            )
             .uid;
       }
       // Fallback to either provider if not on Android or iOS.
       return providerData
-          .firstWhere((info) =>
-              info.providerId == PlayGamesAuthProvider.PROVIDER_ID ||
-              info.providerId == GameCenterAuthProvider.PROVIDER_ID)
+          .firstWhere(
+            (info) =>
+                info.providerId == PlayGamesAuthProvider.PROVIDER_ID ||
+                info.providerId == GameCenterAuthProvider.PROVIDER_ID,
+          )
           .uid;
     } on StateError catch (_) {
       return null;

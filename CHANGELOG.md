@@ -1,3 +1,10 @@
+## 4.0.0
+
+* Upgrade `firebase_auth` dependency to v7
+* Requires Flutter `3.44.0` / Dart `3.12.0` or later
+* Requires Android `minSdk` `24`
+* Support Flutter `3.50` on Android (AGP 9 and built-in Kotlin)
+
 ## 3.1.0
 
 * Add Swift Package Manager support on iOS (CocoaPods remains supported)
