@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'firebase_auth_games_services'
-  s.version          = '1.1.0'
+  s.version          = '4.0.0'
   s.summary          = 'Enables logging into Firebase using iOS Game Center.'
   s.description      = <<-DESC
 The iOS platform implementation of the Flutter plugin `firebase_auth_games_services`.
@@ -15,7 +15,7 @@ The iOS platform implementation of the Flutter plugin `firebase_auth_games_servi
   s.source           = { :path => '.' }
   s.source_files = 'firebase_auth_games_services/Sources/firebase_auth_games_services/**/*.swift'
   s.dependency 'Flutter'
-  s.platform = :ios, '13.0'
+  s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }

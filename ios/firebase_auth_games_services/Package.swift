@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "firebase_auth_games_services",
     platforms: [
-        .iOS("13.0")
+        .iOS("15.0")
     ],
     products: [
         .library(
