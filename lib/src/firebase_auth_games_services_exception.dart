@@ -24,8 +24,11 @@ class FirebaseAuthGamesServicesException implements Exception {
   /// exception.
   final Object? details;
 
-  FirebaseAuthGamesServicesException(
-      {required this.code, required this.message, this.details});
+  FirebaseAuthGamesServicesException({
+    required this.code,
+    required this.message,
+    this.details,
+  });
 
   @override
   String toString() {

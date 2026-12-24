@@ -13,9 +13,7 @@ import 'package:firebase_auth_games_services_example/firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const MyApp());
 }
@@ -69,8 +67,9 @@ class _MyAppState extends State<MyApp> {
     _authStateListener?.cancel();
     _authStateListener = null;
 
-    _authStateListener =
-        FirebaseAuth.instance.userChanges().listen((User? user) {
+    _authStateListener = FirebaseAuth.instance.userChanges().listen((
+      User? user,
+    ) {
       if (!mounted) return;
       setState(() {
         _user = user;
@@ -83,9 +82,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Firebase Auth Games Services demo'),
-        ),
+        appBar: AppBar(title: const Text('Firebase Auth Games Services demo')),
         body: Center(
           child: Column(
             children: [
@@ -148,9 +145,9 @@ class _MyAppState extends State<MyApp> {
               ElevatedButton(
                 onPressed: () async {
                   try {
-                    await FirebaseAuth.instance
-                        .signOut()
-                        .timeout(const Duration(seconds: 10));
+                    await FirebaseAuth.instance.signOut().timeout(
+                      const Duration(seconds: 10),
+                    );
                   } catch (e) {
                     log('Sign out failed: ${e.toString()}');
                   }
